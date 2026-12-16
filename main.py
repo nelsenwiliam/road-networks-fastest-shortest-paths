@@ -83,12 +83,17 @@ def main():
                         v = e >> 20
                         if nd < dist[v]:
                             dist[v] = nd
-                            b = buckets.get(nd)
-                            if b is None:
-                                buckets[nd] = [v]
-                                push(pq, nd)
+                            if nd == d:
+                                # Zero-length road: same bucket, which is
+                                # being drained right now.
+                                nodes.append(v)
                             else:
-                                b.append(v)
+                                b = buckets.get(nd)
+                                if b is None:
+                                    buckets[nd] = [v]
+                                    push(pq, nd)
+                                else:
+                                    b.append(v)
         elif m > 10 * n:
             # Dense map: skip roads into settled nodes early.
             done = bytearray(n)
